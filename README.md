@@ -1,27 +1,27 @@
-# DSTG-AdverseDet
+﻿# AdverseMoE
 
-## A Degradation and Semantic Text Guided Dual Stream Detector Under Adverse Weather Conditions
+## Learning Weather-Invariant Remote Sensing Object Detection with Degradation and Semantic Text Priors
 
-**DSTG-AdverseDet** is proposed for robust UAV and airborne remote sensing object detection under adverse weather, including **fog**, **dust**, and **low illumination**.
+**AdverseMoE** is proposed for weather-invariant remote sensing object detection under adverse conditions, including **fog**, **dust**, and **low illumination**.
 
-Adverse weather weakens aerial imagery by reducing contrast, distorting color statistics, and obscuring small densely distributed targets. Existing restoration-first pipelines can improve image visibility, but the restored images may introduce artifacts or new domain shifts that are harmful to object detection. DSTG-AdverseDet addresses this problem by using large-model text knowledge during training while keeping inference fully visual.
+Adverse weather weakens remote sensing images by reducing contrast, distorting color statistics, and obscuring small densely distributed targets. Existing restoration-first pipelines can improve image visibility, but the restored images may introduce artifacts or new domain shifts that are harmful to object detection. AdverseMoE addresses this problem by using large-model text knowledge during training while keeping inference fully visual.
 
 <p align="center">
-  <img src="figure/Fig.2.png" width="92%" alt="DSTG-AdverseDet pipeline">
+  <img src="figure/Fig.2.png" width="92%" alt="AdverseMoE pipeline">
 </p>
 
 ## Motivation
 
-Object detection in adverse-weather aerial scenes faces two main challenges:
+Object detection in adverse-weather remote sensing scenes faces two main challenges:
 
 - **Coarse degradation representation.** Real aerial scenes often contain mixed degradations, such as fog with low illumination or local dust-like color shifts. One-hot weather labels cannot describe this continuous degradation composition.
 - **Restoration-induced feature shift.** Image restoration may improve visual quality but can also introduce artifacts, over-smoothing, or subtle residual noise. These changes may shift the restored image away from the detector's preferred feature distribution.
 
-DSTG-AdverseDet is designed to inject degradation-level and semantic-level text priors during training, while removing all text-guidance paths during inference.
+AdverseMoE is designed to inject degradation-level and semantic-level text priors during training, while removing all text-guidance paths during inference.
 
 ## Method
 
-DSTG-AdverseDet contains three main components.
+AdverseMoE contains three main components.
 
 ### Training-only Dual Text Prior
 
@@ -68,25 +68,25 @@ No text input is required during testing or deployment.
 
 ## Results on DSTD-AODD
 
-DSTG-AdverseDet achieves the best AP<sub>50</sub> across all weather partitions.
+AdverseMoE achieves the best AP<sub>50</sub> across all weather partitions.
 
-| Method | Clear | Foggy | Dusty | Lowlight | Real | Total |
+| Method | Clear | Foggy | Dusty | Low-light | Real | Total |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | DiffusionDet | 66.083 | 62.681 | 65.076 | 64.284 | 30.875 | 288.999 |
 | DSNet | 66.913 | 63.237 | 66.385 | 65.673 | 32.448 | 294.656 |
 | BADNet | 66.953 | 63.266 | 66.505 | 65.439 | 32.147 | 294.310 |
-| **DSTG-AdverseDet** | **67.595** | **64.708** | **67.217** | **65.733** | **33.479** | **298.732** |
+| **AdverseMoE** | **67.595** | **64.708** | **67.217** | **65.733** | **33.479** | **298.732** |
 
 ## Cross-dataset Generalization
 
-Without fine-tuning on target domains, DSTG-AdverseDet also improves detection on DroneVehicle and DAWN.
+Without fine-tuning on target domains, AdverseMoE also improves detection on DroneVehicle and DAWN.
 
 | Method | DroneVehicle-Night | DroneVehicle-Foggy | DAWN-S |
 | --- | ---: | ---: | ---: |
 | DiffusionDet | 26.957 | 32.084 | 7.070 |
 | DSNet | 27.362 | 33.258 | 8.859 |
 | BADNet | 27.438 | 33.722 | 7.679 |
-| **DSTG-AdverseDet** | **28.128** | **34.846** | **9.344** |
+| **AdverseMoE** | **28.128** | **34.846** | **9.344** |
 
 ## Visual Comparisons
 
@@ -118,11 +118,12 @@ TGCCL encourages the detector to focus on stable scene structures rather than we
 
 ## Efficiency
 
-DSTG-AdverseDet removes all text-related modules during inference. The deployed model remains a visual detector with zero text-processing cost.
+AdverseMoE removes all text-related modules during inference. The deployed model remains a visual detector with zero text-processing cost.
 
 <p align="center">
   <img src="figure/Fig.12.png" width="70%" alt="Efficiency comparison">
 </p>
 
 The method adds only **0.197M** parameters over the baseline while achieving the best overall detection performance.
+
 
