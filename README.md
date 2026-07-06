@@ -62,6 +62,11 @@ During inference, the text encoder, VLM-generated labels, and text-guided losses
 
 DSTD-AODD is built from VisDrone and contains simulated and real adverse-weather aerial scenes.
 
+Dataset download:
+
+- Baidu Netdisk: [DSTD-AODD.zip](https://pan.baidu.com/s/14awdyXzvFC_xPoc1iG4IjQ?pwd=7654)
+- Extraction code: `7654`
+
 | Split | Train | Test | Description |
 | --- | ---: | ---: | --- |
 | Clear | 3000 | 700 | Original clear aerial images |
