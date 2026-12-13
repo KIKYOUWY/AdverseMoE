@@ -1,0 +1,63 @@
+{
+  "dstd_clear_train": {
+    "annotations": "path/to/DSTD-AODD/Labels/train.json",
+    "images": "path/to/DSTD-AODD/Clear/train",
+    "clean_images": "path/to/DSTD-AODD/Clear/train",
+    "degradation_type": "clear",
+    "is_train": true,
+    "degradation_labels": "path/to/DSTD-AODD/Clear/descriptions/Degradation",
+    "text_features": "path/to/DSTD-AODD/Clear/semantic_features.pt"
+  },
+  "dstd_foggy_train": {
+    "annotations": "path/to/DSTD-AODD/Labels/train.json",
+    "images": "path/to/DSTD-AODD/Foggy/train",
+    "clean_images": "path/to/DSTD-AODD/Clear/train",
+    "degradation_type": "foggy",
+    "is_train": true,
+    "degradation_labels": "path/to/DSTD-AODD/Foggy/descriptions/Degradation",
+    "text_features": "path/to/DSTD-AODD/Foggy/semantic_features.pt"
+  },
+  "dstd_dusty_train": {
+    "annotations": "path/to/DSTD-AODD/Labels/train.json",
+    "images": "path/to/DSTD-AODD/Dusty/train",
+    "clean_images": "path/to/DSTD-AODD/Clear/train",
+    "degradation_type": "dusty",
+    "is_train": true,
+    "degradation_labels": "path/to/DSTD-AODD/Dusty/descriptions/Degradation",
+    "text_features": "path/to/DSTD-AODD/Dusty/semantic_features.pt"
+  },
+  "dstd_lowlight_train": {
+    "annotations": "path/to/DSTD-AODD/Labels/train.json",
+    "images": "path/to/DSTD-AODD/Lowlight/train",
+    "clean_images": "path/to/DSTD-AODD/Clear/train",
+    "degradation_type": "low-light",
+    "is_train": true,
+    "degradation_labels": "path/to/DSTD-AODD/Lowlight/descriptions/Degradation",
+    "text_features": "path/to/DSTD-AODD/Lowlight/semantic_features.pt"
+  },
+  "dstd_clear_test": {
+    "annotations": "path/to/DSTD-AODD/Labels/test.json",
+    "images": "path/to/DSTD-AODD/Clear/test",
+    "is_train": false
+  },
+  "dstd_foggy_test": {
+    "annotations": "path/to/DSTD-AODD/Labels/test.json",
+    "images": "path/to/DSTD-AODD/Foggy/test",
+    "is_train": false
+  },
+  "dstd_dusty_test": {
+    "annotations": "path/to/DSTD-AODD/Labels/test.json",
+    "images": "path/to/DSTD-AODD/Dusty/test",
+    "is_train": false
+  },
+  "dstd_lowlight_test": {
+    "annotations": "path/to/DSTD-AODD/Labels/test.json",
+    "images": "path/to/DSTD-AODD/Lowlight/test",
+    "is_train": false
+  },
+  "dstd_real_test": {
+    "annotations": "path/to/DSTD-AODD/Labels/real.json",
+    "images": "path/to/DSTD-AODD/Real",
+    "is_train": false
+  }
+}
